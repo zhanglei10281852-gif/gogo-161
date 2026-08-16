@@ -59,6 +59,9 @@ func (i Incident) Validate() error {
 		return errors.New("incident coordinates are required")
 	}
 	if i.Type == IncidentFire {
+		if i.Photo == nil {
+			return errors.New("fire incident requires an attached location photo")
+		}
 		if i.Photo.At.IsZero() || (i.Photo.Coord.Lat == 0 && i.Photo.Coord.Lng == 0) {
 			return errors.New("fire incident photo must carry location and timestamp")
 		}
